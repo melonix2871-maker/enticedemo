@@ -21,6 +21,14 @@
 <body>
     <iframe id="wp-playground" style="width: 100vw; height: 100vh; border: none; display: block;"></iframe>
     
+    <script>
+        // Disable right-click on the entire page
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+    </script>
+    
     <script type="module">
         import { startPlaygroundWeb } from 'https://playground.wordpress.net/client/index.js';
 
@@ -51,7 +59,6 @@
         });
 
         const response = await client.run({
-            // wp-load.php is only required if you want to interact with WordPress.
             code: '<?php require_once "/wordpress/wp-load.php"; $posts = get_posts(); echo "Post Title: " . $posts[0]->post_title;',
         });
         console.log(response.text);
