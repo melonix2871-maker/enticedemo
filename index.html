@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <script>
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+    </script>
     <style>
         body, html {
             margin: 0;
@@ -61,7 +67,7 @@
         const response = await client.run({
             code: '<?php require_once "/wordpress/wp-load.php"; $posts = get_posts(); echo "Post Title: " . $posts[0]->post_title;',
         });
-        console.log(response.text);
+        console.log(response.text);        
     </script>
 </body>
 </html>
